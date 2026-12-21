@@ -47,15 +47,16 @@ public class RequestPayloadParser {
 
             object = element.getAsJsonObject();
 
+            if (!object.has("type")) {
+                throw new InvalidPayloadException("type is required");
+            }
+
             if (!ALLOWED_FIELDS.containsAll(object.keySet())) {
                 throw new InvalidPayloadException("Invalid JSON Payload");
             }
 
-            if (!isString(object.get("type"))) {
-                throw new InvalidPayloadException("Invalid request type");
-            }
 
-            for (String field : List.of("key", "value")) {
+            for (String field : List.of("type", "key", "value")) {
                 if (object.has(field) && !isString(object.get(field))) {
                     throw new InvalidPayloadException(field + " must be a string");
                 }
